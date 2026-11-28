@@ -611,6 +611,10 @@ func _complete_deal(amount: int) -> void:
 	if current_item.is_empty():
 		return
 
+	var player := get_node_or_null("ShopkeeperView")
+	if player != null:
+		player.call("force_release_for_transaction")
+
 	cash -= amount
 	var contraband_known := false
 	for tool_id in discovered:

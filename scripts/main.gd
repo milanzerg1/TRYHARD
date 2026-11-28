@@ -440,7 +440,7 @@ func _create_appraisal_panel() -> void:
 	evidence_label = RichTextLabel.new()
 	evidence_label.bbcode_enabled = true
 	evidence_label.fit_content = false
-	evidence_label.custom_minimum_size = Vector2(0, 205)
+	evidence_label.custom_minimum_size = Vector2(0, 160)
 	evidence_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	evidence_label.add_theme_color_override("default_color", Color("#dce8ed"))
 	evidence_label.add_theme_font_size_override("normal_font_size", 12)
@@ -832,7 +832,7 @@ func _update_customer_ui() -> void:
 
 	customer_name_label.text = str(current_customer["name"])
 	customer_job_label.text = str(current_customer["job"])
-	customer_traits_label.text = str(current_customer["traits"])
+	customer_traits_label.text = "%s  ·  Знание предмета: %s" % [str(current_customer["traits"]), str(current_customer["knowledge"])]
 	customer_motive_label.text = "Мотив: " + str(current_customer["motive"])
 	customer_dialogue_label.text = str(current_customer["dialogue"])
 	customer_ask_label.text = "Просит: %s ₡" % _format_money(int(current_customer["ask"]))
@@ -846,7 +846,7 @@ func _update_appraisal_ui() -> void:
 		evidence_label.text = "Дождись посетителя, возьми предмет и используй инструменты на столе."
 		return
 
-	item_name_label.text = str(current_item["name"])
+	item_name_label.text = "%s  ·  %s" % [str(current_item["name"]), str(current_item["category"])]
 	var value_range := _calculate_value_range()
 	value_label.text = "%s – %s ₡" % [_format_money(value_range.x), _format_money(value_range.y)]
 

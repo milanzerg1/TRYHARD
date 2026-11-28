@@ -503,7 +503,7 @@ func _activate_customer(customer: Dictionary) -> void:
 		npc_visual.queue_free()
 	npc_visual = _create_customer_visual(current_customer)
 
-	offer_spin.value = int(current_customer["minimum_offer"]) * 0.8
+	offer_spin.value = int(current_customer["ask"]) * 0.6
 	_update_customer_ui()
 	_update_appraisal_ui()
 	_update_tool_buttons()
@@ -664,9 +664,9 @@ func _run_inspection() -> void:
 	cash = maxi(0, cash - fine)
 
 	if confiscated.is_empty():
-		_set_status("Проверяющий провёл осмотр: видимой контрабанды не обнаружено. Тайник не проверяли.")
+		_set_status("%s: видимой контрабанды не обнаружено. Тайник не проверяли." % str(DATA.INSPECTOR["name"]))
 	else:
-		_set_status("Инспектор изъял: %s. Штраф: %s ₡." % [", ".join(confiscated), _format_money(fine)])
+		_set_status("%s изъял: %s. Штраф: %s ₡." % [str(DATA.INSPECTOR["name"]), ", ".join(confiscated), _format_money(fine)])
 
 	_update_cash_ui()
 	_update_inventory_ui()
@@ -831,10 +831,7 @@ func _update_customer_ui() -> void:
 	customer_traits_label.text = str(current_customer["traits"])
 	customer_motive_label.text = "Мотив: " + str(current_customer["motive"])
 	customer_dialogue_label.text = str(current_customer["dialogue"])
-	customer_ask_label.text = "Просит: %s ₡  ·  Минимум: %s ₡" % [
-		_format_money(int(current_customer["ask"])),
-		_format_money(int(current_customer["minimum_offer"]))
-	]
+	customer_ask_label.text = "Просит: %s ₡" % _format_money(int(current_customer["ask"]))
 
 
 func _update_appraisal_ui() -> void:
@@ -884,8 +881,9 @@ func _update_tool_buttons() -> void:
 
 
 func _update_queue_ui() -> void:
-	if is_instance_valid(queue_label):
-		var next_visit := "посетителей больше нет"
+	if not is_instance_valid(queue_label):
+		return
+	var next_visit := "посетителей больше нет"
 	if next_customer_index < DATA.CUSTOMERS.size():
 		var next_arrival := int(DATA.CUSTOMERS[next_customer_index]["arrival_minute"])
 		next_visit = "следующий в %02d:%02d" % [DAY_START_HOUR + int(next_arrival / 60), next_arrival % 60]

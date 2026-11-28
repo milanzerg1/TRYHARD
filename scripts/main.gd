@@ -289,34 +289,35 @@ func _add_physical_tool(tool_id: String, tool_position: Vector3, tool_color: Col
 
 func _add_tool_detail(parent: Node3D, tool_id: String, tool_color: Color) -> void:
 	var accent := _emissive_material(tool_color.lightened(0.18), 1.35)
+	var tool_material := _material(tool_color, 0.45, 0.32)
 	var dark := _material(Color("#101a21"), 0.48, 0.32)
 	match tool_id:
 		"loupe":
-			_add_tool_box(parent, Vector3(0.12, 0.035, 0.10), Vector3(0.02, 0.075, 0.015), tool_color)
+			_add_tool_box(parent, Vector3(0.12, 0.035, 0.10), Vector3(0.02, 0.075, 0.015), tool_material)
 			_add_tool_box(parent, Vector3(0.035, 0.025, 0.15), Vector3(-0.09, 0.09, 0.09), _material(Color("#9eb2b4"), 0.55, 0.3))
 			_add_tool_cylinder(parent, 0.075, 0.035, Vector3(0.055, 0.105, -0.035), accent)
 		"uv":
 			_add_tool_box(parent, Vector3(0.23, 0.035, 0.13), Vector3(0.0, 0.078, 0.0), dark)
 			_add_tool_box(parent, Vector3(0.19, 0.018, 0.035), Vector3(0.0, 0.105, -0.04), accent)
 		"scale":
-			_add_tool_box(parent, Vector3(0.25, 0.025, 0.19), Vector3(0.0, 0.078, 0.015), tool_color)
+			_add_tool_box(parent, Vector3(0.25, 0.025, 0.19), Vector3(0.0, 0.078, 0.015), tool_material)
 			_add_tool_box(parent, Vector3(0.10, 0.045, 0.035), Vector3(0.0, 0.105, -0.105), accent)
 		"spectrometer":
-			_add_tool_box(parent, Vector3(0.24, 0.065, 0.18), Vector3(0.0, 0.105, 0.0), tool_color)
+			_add_tool_box(parent, Vector3(0.24, 0.065, 0.18), Vector3(0.0, 0.105, 0.0), tool_material)
 			_add_tool_box(parent, Vector3(0.12, 0.012, 0.065), Vector3(0.0, 0.143, -0.035), accent)
 		"diagnostic":
-			_add_tool_box(parent, Vector3(0.25, 0.065, 0.19), Vector3(0.0, 0.105, 0.0), tool_color)
+			_add_tool_box(parent, Vector3(0.25, 0.065, 0.19), Vector3(0.0, 0.105, 0.0), tool_material)
 			for index in range(3):
 				_add_tool_cylinder(parent, 0.018, 0.014, Vector3(-0.07 + float(index) * 0.07, 0.145, -0.06), accent)
 		"registry":
-			_add_tool_box(parent, Vector3(0.20, 0.035, 0.17), Vector3(0.0, 0.08, 0.0), tool_color)
+			_add_tool_box(parent, Vector3(0.20, 0.035, 0.17), Vector3(0.0, 0.08, 0.0), tool_material)
 			_add_tool_box(parent, Vector3(0.025, 0.12, 0.035), Vector3(-0.085, 0.15, -0.04), accent)
 			_add_tool_box(parent, Vector3(0.025, 0.12, 0.035), Vector3(0.085, 0.15, -0.04), accent)
 			_add_tool_box(parent, Vector3(0.19, 0.025, 0.035), Vector3(0.0, 0.21, -0.04), accent)
 		"hazard":
 			_add_tool_box(parent, Vector3(0.23, 0.035, 0.17), Vector3(0.0, 0.08, 0.0), dark)
 			_add_tool_cylinder(parent, 0.055, 0.055, Vector3(0.0, 0.13, -0.015), accent)
-			_add_tool_box(parent, Vector3(0.15, 0.018, 0.025), Vector3(0.0, 0.13, 0.07), tool_color)
+			_add_tool_box(parent, Vector3(0.15, 0.018, 0.025), Vector3(0.0, 0.13, 0.07), tool_material)
 
 
 func _add_tool_box(parent: Node3D, size: Vector3, local_position: Vector3, material: Material) -> void:

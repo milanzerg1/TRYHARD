@@ -190,7 +190,7 @@ func _create_room() -> void:
 
 	# Side-wall utility conduits and small warning strips.
 	for side in [-1.0, 1.0]:
-		var side_x := side * 4.27
+		var side_x: float = float(side) * 4.27
 		_add_visual_box("SideWallConduit_%s" % str(side), Vector3(0.045, 2.6, 0.08), Vector3(side_x, 1.72, -0.7), trim_material)
 		_add_visual_box("SideWallWarning_%s" % str(side), Vector3(0.025, 0.42, 0.045), Vector3(side_x * 0.995, 2.56, -0.7), amber_glow)
 
@@ -216,10 +216,10 @@ func _create_room() -> void:
 
 	# Compact storage units on both ends of the room.
 	for side in [-1.0, 1.0]:
-		var cabinet_x := side * 3.35
+		var cabinet_x: float = float(side) * 3.35
 		_add_visual_box("SideCabinet_%s" % str(side), Vector3(0.72, 1.18, 0.68), Vector3(cabinet_x, 0.60, -2.05), dark_material)
 		_add_visual_box("SideCabinetDoor_%s" % str(side), Vector3(0.62, 0.92, 0.035), Vector3(cabinet_x, 0.61, -1.69), wall_panel_material)
-		_add_visual_box("SideCabinetHandle_%s" % str(side), Vector3(0.045, 0.22, 0.045), Vector3(cabinet_x + side * 0.23, 0.61, -1.65), trim_material)
+		_add_visual_box("SideCabinetHandle_%s" % str(side), Vector3(0.045, 0.22, 0.045), Vector3(cabinet_x + float(side) * 0.23, 0.61, -1.65), trim_material)
 
 
 func _create_player() -> void:

@@ -14,7 +14,7 @@ The game is built around hands-on appraisal, player-controlled loan offers, nego
 4. **Customers are people, not vending machines.** Each has motives, financial pressure, knowledge, personality, and a reaction to the offer.
 5. **The shop is the whole stage.** Gameplay unfolds inside the pawn shop over consecutive workdays. The wider world reaches the player through customers, objects, calls, messages, and news.
 6. **Risk has layers.** Bad deals can hurt the finances, attract legal or physical trouble, or open larger storylines.
-7. **No visible player hands.** The player sees the shop from a first-person viewpoint and manipulates objects directly with the mouse.
+7. **No visible player hands.** The player sees the shop from a first-person viewpoint and manipulates objects directly through mouse-led interactions.
 
 ## Core daily loop
 
@@ -29,7 +29,7 @@ The game is built around hands-on appraisal, player-controlled loan offers, nego
 
 ## Controls direction
 
-The camera is fixed at a first-person shopkeeper viewpoint behind the counter. There is no visible body, arms, or hand model. The mouse cursor targets and drags physical objects in the scene. While holding an item, the player can rotate it with the wheel, flip it, and place it on the workbench or a tool. This adapts the direct, mouse-led object handling of Probably Stolen to TRYHARD's own first-person presentation and appraisal systems.
+The camera is first-person, positioned at the shopkeeper's place. There is no visible body, arms, or hand model. The intended feel is direct and tactile: aim at an object, pick it up, move it, rotate or flip it, and place it on the workbench or a tool. The interaction philosophy takes inspiration from the mouse-driven object handling in Probably Stolen, while TRYHARD keeps its own first-person presentation and appraisal systems.
 
 See [Controls and interaction](docs/SYSTEMS/CONTROLS.md).
 
@@ -40,9 +40,9 @@ See [Controls and interaction](docs/SYSTEMS/CONTROLS.md).
 - Engine: Godot 4.7.
 - Main location: the pawn shop; no free-roam city gameplay.
 - Structure: consecutive workdays.
-- Camera: stationary first-person viewpoint from behind the counter.
+- Camera: first-person from behind the shop counter.
 - Player avatar: no visible body, arms, or hands.
-- Item interaction: cursor-based pickup and drag, mouse-wheel rotation, flip, and placement.
+- Item interaction: mouse-led pickup, hold, move, rotate, flip, and place.
 - Appraisal interaction: hybrid manual inspection with tools and concise diagnostic results.
 - Valuation: an estimated **range**, not a single guaranteed price.
 - Loan offer: selected by the player, never automatically dictated by the valuation.
@@ -60,4 +60,4 @@ See [Controls and interaction](docs/SYSTEMS/CONTROLS.md).
 
 ## Development status
 
-**First prototype foundation.** The project has a Godot 4.7 scaffold and a greybox first-person workbench. The next milestones are appraisal tools, evidence discovery, a value interval, and customer negotiation.
+**First prototype foundation.** The project now has a Godot 4.7 scaffold and a greybox first-person workbench for testing object pickup and manipulation. The next milestones are appraisal tools, evidence discovery, a value interval, and customer negotiation.

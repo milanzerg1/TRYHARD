@@ -10,71 +10,49 @@ The project will be developed in small playable milestones. The goal is to prove
 - [x] Establish player-controlled loan offers and customer negotiation.
 - [x] Establish financial, legal / physical, and narrative risk.
 - [x] Choose engine: Godot 4.7.
-- [x] Choose first-person camera with no visible hands or player body.
+- [x] Choose stationary first-person camera with no visible hands or player body.
 - [x] Choose mouse-led object manipulation inspired by Probably Stolen.
-- [ ] Lock exact control bindings after the first usability test.
 
-## Phase 1 — First-person interaction prototype
-- [x] Create the Godot project scaffold.
-- [x] Add a greybox pawn-shop workbench.
-- [x] Add a stationary first-person camera with no visible avatar.
+## Phase 1 — Appraisal and interaction prototype
+- [x] Create Godot project scaffold and greybox shop.
 - [x] Add cursor-based object pickup, drag, rotation, flip, and placement.
-- [ ] Test the controller in Godot 4.7 and tune drag depth / placement behaviour.
-- [ ] Add object context actions and a clear inspection prompt.
-- [ ] Add a simple placement target for the workbench.
+- [x] Add seven appraisal tools with item-specific test results.
+- [x] Add estimated resale-value interval that narrows with discovered evidence.
+- [x] Add ten unique items with hidden defects, materials, ownership flags and contraband states.
+- [ ] Tune tool positioning and item collision after in-engine playtest.
 
-**Exit criterion:** the player can pick up a small object, move it around the workbench with the cursor, inspect it from different angles, rotate it, and place it without visible hands.
+## Phase 2 — Customers and deal loop
+- [x] Add ten distinct customer profiles with traits, motives, dialogue, item and price expectations.
+- [x] Add scheduled customer arrivals and waiting queue.
+- [x] Add manual loan offer, accept, counter-offer and reject outcomes.
+- [x] Add cash balance and accepted collateral inventory.
+- [ ] Add persistent customer memory and return visits.
 
-## Phase 2 — First playable appraisal
-- [ ] Implement one inspectable item with hidden properties.
-- [ ] Implement at least three distinct appraisal tools.
-- [ ] Record discovered evidence.
-- [ ] Calculate and display an estimated resale-value interval.
-- [ ] Make the interval respond to evidence and uncertainty.
+## Phase 3 — Inspector and contraband
+- [x] Add a scheduled compliance inspector at 12:30.
+- [x] Confiscate unstashed contraband from shop inventory.
+- [x] Add a limited hidden stash with three slots.
+- [x] Allow items to be hidden and retrieved.
+- [ ] Add suspicion, search warrants, informants and follow-up inspections.
 
-**Exit criterion:** a player can inspect one object in multiple ways and understand why its value estimate changes.
-
-## Phase 3 — First customer transaction
-- [ ] Implement one customer with a motive and a target loan amount.
-- [ ] Present the customer's request and item description.
-- [ ] Allow the player to enter a loan offer.
-- [ ] Implement accept, counter-offer, and reject responses.
-- [ ] Record the accepted loan and collateral.
-- [ ] Add a simple cash balance.
-
-**Exit criterion:** one complete pawn transaction can be played from customer arrival to accepted or rejected offer.
-
-## Phase 4 — Day and loan management
-- [ ] Add a start-of-day preparation screen or routine.
-- [ ] Add consecutive workdays and a closing phase.
-- [ ] Add loan deadlines, repayments, and redemption.
+## Phase 4 — Daily business management
+- [x] Add a 09:00–18:00 workday clock.
+- [x] Add day closing and next-day restart.
+- [ ] Add loan deadlines, repayments and redemption.
 - [ ] Add expired loans and forfeited collateral.
-- [ ] Add inventory and a simple resale transaction.
-- [ ] Add an end-of-day financial report.
+- [ ] Add end-of-day accounting and expenses.
+- [ ] Add resale buyers and realized sale prices.
 
-**Exit criterion:** the player can run several days and the shop's financial state persists correctly.
-
-## Phase 5 — Customers and risk
-- [ ] Add multiple customer archetypes and personality variables.
-- [ ] Add customer knowledge, urgency, and negotiation behaviour.
-- [ ] Add financial traps and hidden item defects.
-- [ ] Add stolen / corporate property and legal consequences.
-- [ ] Add hazardous or tracked technology.
-- [ ] Add one item-driven narrative thread.
-
-**Exit criterion:** the same shop loop produces meaningfully different decisions and consequences.
-
-## Phase 6 — Business progression and world simulation
-- [ ] Add equipment purchases and upgrades.
-- [ ] Add operating expenses and shop improvements.
-- [ ] Add market demand changes and news.
-- [ ] Add recurring customers and long-term story threads.
-- [ ] Add buyers and resale channels.
+## Phase 5 — Deeper customers and world simulation
+- [ ] Add dialogue choices and customer memory.
+- [ ] Add bluffing, lying, trust and customer-specific reactions.
+- [ ] Add market shifts and news.
+- [ ] Add recurring visitors and item-driven story threads.
+- [ ] Add more contraband classes and consequences.
 
 ## Development principles
 - Prefer a working, testable loop over large amounts of disconnected content.
 - Keep gameplay systems data-driven where practical.
 - Make risks discoverable and consequences legible.
-- Avoid adding open-world features that dilute the shop simulation.
+- Avoid open-world features that dilute the shop simulation.
 - Keep the implementation compatible with Godot 4.7.
-- Do not expand scope before the first playable appraisal-and-loan loop is fun.

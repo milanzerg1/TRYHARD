@@ -56,20 +56,20 @@ The game is structured around consecutive workdays. The shop is the player's mai
 
 ## 5. Camera and physical interaction
 
-The game uses a first-person viewpoint fixed at the shopkeeper's position behind the counter. There is no visible player body, arm rig, or hand animation. The mouse cursor remains visible and is used to target and manipulate objects directly.
+The game uses a first-person viewpoint from the shopkeeper's position behind the counter. There is no visible player body, arm rig, or hand animation. The goal is to keep attention on the objects, tools, customers, and workbench.
 
 The interaction should feel direct and mouse-led:
-- Move the cursor over an object to target it.
-- Hold the left mouse button to pick it up.
-- Move the mouse to drag the held object across the workspace in front of the camera.
-- Use the mouse wheel to rotate the held object.
-- Use a dedicated flip action to turn the object over.
-- Release the left mouse button to place it.
-- Use the secondary mouse button for inspection or contextual actions.
+- Aim at an object to target it.
+- Hold the primary mouse button to pick it up.
+- Move the view to reposition the held object in front of the camera.
+- Adjust its distance while holding it.
+- Rotate and flip it with dedicated controls.
+- Release to place it on the workbench or a compatible tool surface.
+- Use a secondary interaction for inspection or contextual actions.
 
 The design takes inspiration from the tactile, mouse-driven object handling in Probably Stolen, but does not copy its camera, presentation, content, or game systems. TRYHARD remains a first-person appraisal simulator.
 
-The first prototype keeps the camera stationary at the counter. There is no WASD movement and no free camera look: the cursor is the primary interaction instrument. Later camera adjustments should only be added if they improve inspection without undermining the simple shop-workflow controls.
+The player does not freely explore the city. Any camera movement is for looking around the shop and inspecting the immediate workspace, not for turning the game into an exploration game. Locomotion is intentionally out of scope for the first prototype.
 
 ## 6. Main gameplay systems
 
@@ -110,14 +110,14 @@ At opening, the player reviews cash, equipment, outstanding loans, deadlines, an
 - No single scanner that solves every inspection.
 - No arbitrary hidden penalties without discoverable warning signs.
 - No visible player hands or body in the first-person view.
-- No player locomotion or free camera look in the first prototype.
+- No player locomotion in the first prototype.
 
 ## 10. First playable milestone
 
 Build a vertical slice that proves the core loop before expanding the world:
 - One small shop interior.
-- A stationary first-person camera at the counter, with no visible avatar.
-- Cursor-based pickup, drag, rotation, flipping, and placement of objects.
+- A first-person camera at the counter, with no visible avatar.
+- Direct mouse-led pickup, movement, rotation, flipping, and placement of objects.
 - One customer archetype.
 - One fully inspectable item with several hidden properties.
 - At least three distinct appraisal tools.
@@ -130,7 +130,7 @@ Build a vertical slice that proves the core loop before expanding the world:
 
 These remain intentionally undecided:
 - Target platforms.
-- Exact cursor drag plane and placement snapping behaviour.
+- Exact limits for first-person look movement and whether the camera can be repositioned slightly around the counter.
 - Exact mouse and keyboard bindings after the first interaction test.
 - Exact workday length and customer pacing.
 - Loan term and interest-rate rules.

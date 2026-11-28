@@ -2,9 +2,9 @@
 
 ## Design intent
 
-TRYHARD is first-person, but the player has no visible body, arms, or hands. The camera is fixed at the shopkeeper's position behind the counter. The mouse cursor is the main interaction instrument.
+TRYHARD is first-person, but the player has no visible body, arms, or hands. The camera is stationary at the shopkeeper's place behind the counter. The mouse cursor is the main interaction instrument.
 
-The control feel takes inspiration from the direct item handling in Probably Stolen: click and drag objects, rotate them while held, flip them, and place them where needed. TRYHARD adapts that interaction to a first-person workbench rather than copying the reference game's camera or full design.
+The interaction takes inspiration from the direct item handling in Probably Stolen: click and drag objects, rotate them while held, flip them, and place them where needed. TRYHARD adapts that interaction to a first-person appraisal desk.
 
 ## Prototype controls
 
@@ -14,32 +14,44 @@ The control feel takes inspiration from the direct item handling in Probably Sto
 | Left mouse button (hold) | Pick up / hold a targeted item |
 | Release left mouse button | Place the held item |
 | Mouse wheel while holding | Rotate the held object |
+| Ctrl + mouse wheel | Move the held object closer or farther away |
 | Middle mouse button while holding | Flip the held object |
 | Q / E while holding | Fine rotation around the object's vertical axis |
 | F while holding | Flip the held object |
-| Right mouse button | Request an inspection prompt for the targeted object |
-| Escape | Cancel the current hold / release the item |
+| Right mouse button | Show a short inspection prompt |
+| Click a tool on the workbench | Run that appraisal test |
+| Escape | Reserved for menu / pause in a later milestone |
 
-Bindings are provisional and may change after the first usability test. There is no WASD movement and no free camera look in the first prototype. The player stays at the counter and works with the objects in the visible workspace.
+The player does not walk and does not freely rotate the camera in this prototype. The cursor is the primary interaction instrument.
 
-## Interaction rules
+## Appraisal tools
 
-- Only objects marked as grabbable can be picked up.
-- The item follows the cursor ray at its original viewing depth while held.
-- The player can rotate and flip the item without a visible hand model.
-- Releasing the item returns it to physics and collision.
-- Tools will later use the same direct interaction language: pick up a tool, bring it to the object or select a tool action, and receive a concise result.
-- A tool should reveal only evidence it is designed to detect.
-- The appraisal value range is updated from discovered evidence; the player still chooses the loan offer.
+Seven physical tools are placed along the rear edge of the workbench. They can be clicked directly or selected from the on-screen tool strip:
 
-## Accessibility and usability goals
+- Loupe — surface details, fine wear and markings.
+- UV lamp — hidden ink, altered seals and security marks.
+- Precision scale — weight mismatch and substituted parts.
+- Spectrometer — material and alloy composition.
+- Diagnostic rig — electronic function and modifications.
+- Registry reader — serial number, theft and ownership status.
+- Hazard detector — radiation and hazardous residue.
 
-- Keep core object manipulation possible with the mouse.
-- Keep keyboard shortcuts simple and rebindable later.
-- Display concise contextual hints rather than requiring memorization.
-- Avoid pixel-perfect hotspots and long precision minigames.
-- Avoid unnecessary camera motion; the static viewpoint keeps the focus on object handling.
+Each tool returns item-specific evidence. Repeating the same test does not provide new evidence. Tests that are irrelevant to an item say so; they do not prove the item is authentic or safe.
 
-## Reference
+## Customers and timing
 
-Probably Stolen is used as a high-level reference for mouse-led object handling, including picking up, dragging, rotating, and flipping held items. TRYHARD adapts those interaction ideas to a first-person workbench instead of reproducing the reference game's camera or overall design.
+Ten customer profiles have one scheduled arrival each between 09:05 and 16:18. The first-day schedule is intentionally spaced to leave time for inspection and negotiation. Arrivals that happen while another customer is being served wait in a queue.
+
+The shop clock runs at one in-game minute per real second for this prototype. The shop opens at 09:00 and closes at 18:00.
+
+## Contraband inspection
+
+A compliance inspector arrives at 12:30. The inspector checks the pawn shop's accepted collateral:
+
+- Contraband items visible in shop inventory are confiscated.
+- Items placed in the hidden stash are not discovered during this routine inspection.
+- The stash holds up to three items.
+- Taking an item back out of the stash makes it visible and vulnerable to a later inspection.
+- The inspector does not confiscate ordinary legal collateral.
+
+The current prototype has one scheduled inspection per workday. More advanced suspicion, search warrants, informants and repeat inspections are future systems.

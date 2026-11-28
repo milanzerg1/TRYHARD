@@ -81,48 +81,143 @@ func _process(delta: float) -> void:
 		_close_day()
 
 
+
 func _create_environment() -> void:
 	var world := WorldEnvironment.new()
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_COLOR
-	environment.background_color = Color("#101820")
+	environment.background_color = Color("#0a1119")
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color("#8ba0ad")
-	environment.ambient_light_energy = 0.58
+	environment.ambient_light_color = Color("#91aab5")
+	environment.ambient_light_energy = 0.42
+	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	environment.glow_enabled = true
+	environment.glow_intensity = 0.55
+	environment.glow_strength = 0.7
+	environment.glow_bloom = 0.06
 	world.environment = environment
 	add_child(world)
 
 	var key_light := DirectionalLight3D.new()
 	key_light.rotation_degrees = Vector3(-48.0, -24.0, 0.0)
-	key_light.light_energy = 0.8
+	key_light.light_color = Color("#b6c8c8")
+	key_light.light_energy = 0.62
 	key_light.shadow_enabled = true
 	add_child(key_light)
 
 	var work_light := OmniLight3D.new()
 	work_light.position = Vector3(0.0, 2.8, -0.7)
-	work_light.light_color = Color("#b5e5e2")
-	work_light.light_energy = 2.1
-	work_light.omni_range = 5.5
+	work_light.light_color = Color("#9de8d9")
+	work_light.light_energy = 2.35
+	work_light.omni_range = 5.8
+	work_light.shadow_enabled = true
 	add_child(work_light)
+
+	var warm_light := OmniLight3D.new()
+	warm_light.position = Vector3(0.0, 2.65, -3.0)
+	warm_light.light_color = Color("#ffbd78")
+	warm_light.light_energy = 1.15
+	warm_light.omni_range = 4.8
+	add_child(warm_light)
+
+	var side_light := OmniLight3D.new()
+	side_light.position = Vector3(-3.65, 2.4, -0.8)
+	side_light.light_color = Color("#4b9da7")
+	side_light.light_energy = 0.8
+	side_light.omni_range = 3.8
+	add_child(side_light)
+
 
 
 func _create_room() -> void:
-	var floor_material := _material(Color("#202a33"), 0.0, 0.85)
-	var wall_material := _material(Color("#18232c"), 0.0, 0.9)
-	var counter_material := _material(Color("#39434a"), 0.15, 0.55)
-	var trim_material := _material(Color("#62717a"), 0.55, 0.35)
+	var floor_material := _material(Color("#202a33"), 0.0, 0.92)
+	var wall_material := _material(Color("#17232c"), 0.0, 0.96)
+	var wall_panel_material := _material(Color("#202f38"), 0.12, 0.82)
+	var counter_material := _material(Color("#303d45"), 0.18, 0.48)
+	var trim_material := _material(Color("#687d83"), 0.58, 0.34)
+	var dark_material := _material(Color("#0c151c"), 0.28, 0.48)
+	var mat_material := _material(Color("#172e35"), 0.05, 0.96)
+	var seam_material := _material(Color("#2c3b43"), 0.0, 1.0)
+	var teal_glow := _emissive_material(Color("#50d6c3"), 1.35)
+	var amber_glow := _emissive_material(Color("#efad61"), 1.0)
 
 	_add_static_box("Floor", Vector3(9.0, 0.2, 9.0), Vector3(0.0, -0.1, 0.0), floor_material)
 	_add_static_box("BackWall", Vector3(9.0, 3.6, 0.2), Vector3(0.0, 1.7, -4.4), wall_material)
 	_add_static_box("LeftWall", Vector3(0.2, 3.6, 9.0), Vector3(-4.4, 1.7, 0.0), wall_material)
 	_add_static_box("RightWall", Vector3(0.2, 3.6, 9.0), Vector3(4.4, 1.7, 0.0), wall_material)
 
+	# Restrained floor grid: broad dark tiles with narrow, readable seams.
+	for index in range(9):
+		var seam_x := -4.0 + float(index)
+		var seam_z := -4.0 + float(index)
+		_add_visual_box("FloorSeamX_%d" % index, Vector3(0.012, 0.006, 8.0), Vector3(seam_x, 0.004, 0.0), seam_material)
+		_add_visual_box("FloorSeamZ_%d" % index, Vector3(8.0, 0.006, 0.012), Vector3(0.0, 0.004, seam_z), seam_material)
+
+	# Back wall: segmented acoustic/utility panels and a continuous upper rail.
+	for index in range(5):
+		var panel_x := -3.2 + float(index) * 1.6
+		_add_visual_box("BackWallPanel_%d" % index, Vector3(1.46, 2.18, 0.035), Vector3(panel_x, 1.64, -4.285), wall_panel_material)
+		_add_visual_box("BackPanelInset_%d" % index, Vector3(0.035, 1.72, 0.018), Vector3(panel_x - 0.65, 1.66, -4.25), trim_material)
+	_add_visual_box("BackWallLowerBand", Vector3(8.6, 0.16, 0.055), Vector3(0.0, 0.38, -4.27), dark_material)
+	_add_visual_box("BackWallUpperRail", Vector3(8.8, 0.12, 0.12), Vector3(0.0, 3.38, -4.28), trim_material)
+	_add_visual_box("LeftWallRail", Vector3(0.10, 0.12, 8.7), Vector3(-4.27, 3.38, 0.0), trim_material)
+	_add_visual_box("RightWallRail", Vector3(0.10, 0.12, 8.7), Vector3(4.27, 3.38, 0.0), trim_material)
+
+	# Store identity and a low-key market display behind the customer.
+	_add_visual_box("ShopSignHousing", Vector3(2.65, 0.54, 0.10), Vector3(0.0, 2.88, -4.22), dark_material)
+	_add_visual_box("ShopSignGlow", Vector3(2.42, 0.035, 0.025), Vector3(0.0, 2.64, -4.15), teal_glow)
+	var sign_label := Label3D.new()
+	sign_label.text = "TRYHARD  /  PAWN OFFICE"
+	sign_label.font_size = 34
+	sign_label.pixel_size = 0.004
+	sign_label.position = Vector3(0.0, 2.87, -4.13)
+	sign_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	sign_label.modulate = Color("#d9fff4")
+	add_child(sign_label)
+
+	_add_visual_box("MarketDisplayFrame", Vector3(1.25, 0.72, 0.08), Vector3(-2.9, 2.24, -4.20), dark_material)
+	_add_visual_box("MarketDisplayScreen", Vector3(1.12, 0.56, 0.025), Vector3(-2.9, 2.24, -4.15), _emissive_material(Color("#254c51"), 0.42))
+	var market_label := Label3D.new()
+	market_label.text = "MARKET // 2089\nINDEX  04.72"
+	market_label.font_size = 22
+	market_label.pixel_size = 0.0035
+	market_label.position = Vector3(-2.9, 2.23, -4.11)
+	market_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	market_label.modulate = Color("#83e4c9")
+	add_child(market_label)
+
+	# Side-wall utility conduits and small warning strips.
+	for side in [-1.0, 1.0]:
+		var side_x := side * 4.27
+		_add_visual_box("SideWallConduit_%s" % str(side), Vector3(0.045, 2.6, 0.08), Vector3(side_x, 1.72, -0.7), trim_material)
+		_add_visual_box("SideWallWarning_%s" % str(side), Vector3(0.025, 0.42, 0.045), Vector3(side_x * 0.995, 2.56, -0.7), amber_glow)
+
+	# Main appraisal counter: thick top, metal edge, rubber work mat and drawers.
 	_add_static_box("WorkbenchTop", Vector3(3.4, 0.16, 1.8), Vector3(0.0, 0.95, -0.75), counter_material)
+	_add_visual_box("WorkbenchFrontFascia", Vector3(3.18, 0.54, 0.12), Vector3(0.0, 0.59, 0.17), dark_material)
+	_add_visual_box("WorkbenchFrontTrim", Vector3(3.25, 0.045, 0.15), Vector3(0.0, 0.86, 0.18), trim_material)
+	_add_visual_box("WorkbenchWorkMat", Vector3(2.35, 0.018, 0.88), Vector3(0.0, 1.041, -0.63), mat_material)
+	_add_visual_box("WorkbenchMatEdge", Vector3(2.39, 0.012, 0.025), Vector3(0.0, 1.053, -1.08), teal_glow)
+	for drawer_index in range(3):
+		var drawer_x := -1.08 + float(drawer_index) * 1.08
+		_add_visual_box("WorkbenchDrawer_%d" % drawer_index, Vector3(0.88, 0.25, 0.035), Vector3(drawer_x, 0.57, 0.245), wall_panel_material)
+		_add_visual_box("WorkbenchHandle_%d" % drawer_index, Vector3(0.25, 0.025, 0.045), Vector3(drawer_x, 0.58, 0.272), trim_material)
 	for x in [-1.52, 1.52]:
 		for z in [-1.48, -0.02]:
 			_add_static_box("WorkbenchLeg", Vector3(0.14, 0.95, 0.14), Vector3(x, 0.475, z), trim_material)
 
+	# Rear tool shelf and illuminated shelf lip.
 	_add_static_box("RearDisplayShelf", Vector3(3.0, 0.10, 0.42), Vector3(0.0, 1.85, -1.72), trim_material)
+	_add_visual_box("RearShelfFrontGlow", Vector3(2.82, 0.025, 0.025), Vector3(0.0, 1.79, -1.49), teal_glow)
+	_add_visual_box("RearShelfBackPanel", Vector3(3.0, 0.72, 0.055), Vector3(0.0, 2.25, -1.92), dark_material)
+	_add_visual_box("RearShelfHeader", Vector3(2.84, 0.045, 0.025), Vector3(0.0, 2.54, -1.88), amber_glow)
+
+	# Compact storage units on both ends of the room.
+	for side in [-1.0, 1.0]:
+		var cabinet_x := side * 3.35
+		_add_visual_box("SideCabinet_%s" % str(side), Vector3(0.72, 1.18, 0.68), Vector3(cabinet_x, 0.60, -2.05), dark_material)
+		_add_visual_box("SideCabinetDoor_%s" % str(side), Vector3(0.62, 0.92, 0.035), Vector3(cabinet_x, 0.61, -1.69), wall_panel_material)
+		_add_visual_box("SideCabinetHandle_%s" % str(side), Vector3(0.045, 0.22, 0.045), Vector3(cabinet_x + side * 0.23, 0.61, -1.65), trim_material)
 
 
 func _create_player() -> void:
@@ -156,6 +251,7 @@ func _create_physical_tools() -> void:
 		_add_physical_tool(str(tool["id"]), positions[index], Color(str(tool["color"])))
 
 
+
 func _add_physical_tool(tool_id: String, tool_position: Vector3, tool_color: Color) -> void:
 	var body := StaticBody3D.new()
 	body.name = "Tool_" + tool_id
@@ -163,27 +259,84 @@ func _add_physical_tool(tool_id: String, tool_position: Vector3, tool_color: Col
 	body.add_to_group("appraisal_tool")
 	body.set_meta("tool_id", tool_id)
 
-	var mesh := MeshInstance3D.new()
+	var chassis := MeshInstance3D.new()
 	var box := BoxMesh.new()
-	box.size = Vector3(0.32, 0.10, 0.26)
-	mesh.mesh = box
-	mesh.material_override = _material(tool_color, 0.45, 0.32)
-	body.add_child(mesh)
+	box.size = Vector3(0.34, 0.075, 0.28)
+	chassis.mesh = box
+	chassis.position = Vector3(0.0, 0.025, 0.0)
+	chassis.material_override = _material(Color("#18272f"), 0.42, 0.38)
+	body.add_child(chassis)
+	_add_tool_detail(body, tool_id, tool_color)
 
 	var collision := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(0.36, 0.14, 0.30)
+	shape.size = Vector3(0.38, 0.16, 0.32)
 	collision.shape = shape
 	body.add_child(collision)
 
 	var label := Label3D.new()
 	label.text = _tool_name(tool_id)
 	label.font_size = 22
-	label.pixel_size = 0.004
-	label.position = Vector3(0.0, 0.14, 0.0)
+	label.pixel_size = 0.0038
+	label.position = Vector3(0.0, 0.24, 0.0)
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.modulate = Color("#e6f4f0")
 	body.add_child(label)
 	add_child(body)
+
+
+func _add_tool_detail(parent: Node3D, tool_id: String, tool_color: Color) -> void:
+	var accent := _emissive_material(tool_color.lightened(0.18), 1.35)
+	var dark := _material(Color("#101a21"), 0.48, 0.32)
+	match tool_id:
+		"loupe":
+			_add_tool_box(parent, Vector3(0.12, 0.035, 0.10), Vector3(0.02, 0.075, 0.015), tool_color)
+			_add_tool_box(parent, Vector3(0.035, 0.025, 0.15), Vector3(-0.09, 0.09, 0.09), _material(Color("#9eb2b4"), 0.55, 0.3))
+			_add_tool_cylinder(parent, 0.075, 0.035, Vector3(0.055, 0.105, -0.035), accent)
+		"uv":
+			_add_tool_box(parent, Vector3(0.23, 0.035, 0.13), Vector3(0.0, 0.078, 0.0), dark)
+			_add_tool_box(parent, Vector3(0.19, 0.018, 0.035), Vector3(0.0, 0.105, -0.04), accent)
+		"scale":
+			_add_tool_box(parent, Vector3(0.25, 0.025, 0.19), Vector3(0.0, 0.078, 0.015), tool_color)
+			_add_tool_box(parent, Vector3(0.10, 0.045, 0.035), Vector3(0.0, 0.105, -0.105), accent)
+		"spectrometer":
+			_add_tool_box(parent, Vector3(0.24, 0.065, 0.18), Vector3(0.0, 0.105, 0.0), tool_color)
+			_add_tool_box(parent, Vector3(0.12, 0.012, 0.065), Vector3(0.0, 0.143, -0.035), accent)
+		"diagnostic":
+			_add_tool_box(parent, Vector3(0.25, 0.065, 0.19), Vector3(0.0, 0.105, 0.0), tool_color)
+			for index in range(3):
+				_add_tool_cylinder(parent, 0.018, 0.014, Vector3(-0.07 + float(index) * 0.07, 0.145, -0.06), accent)
+		"registry":
+			_add_tool_box(parent, Vector3(0.20, 0.035, 0.17), Vector3(0.0, 0.08, 0.0), tool_color)
+			_add_tool_box(parent, Vector3(0.025, 0.12, 0.035), Vector3(-0.085, 0.15, -0.04), accent)
+			_add_tool_box(parent, Vector3(0.025, 0.12, 0.035), Vector3(0.085, 0.15, -0.04), accent)
+			_add_tool_box(parent, Vector3(0.19, 0.025, 0.035), Vector3(0.0, 0.21, -0.04), accent)
+		"hazard":
+			_add_tool_box(parent, Vector3(0.23, 0.035, 0.17), Vector3(0.0, 0.08, 0.0), dark)
+			_add_tool_cylinder(parent, 0.055, 0.055, Vector3(0.0, 0.13, -0.015), accent)
+			_add_tool_box(parent, Vector3(0.15, 0.018, 0.025), Vector3(0.0, 0.13, 0.07), tool_color)
+
+
+func _add_tool_box(parent: Node3D, size: Vector3, local_position: Vector3, material: Material) -> void:
+	var mesh_instance := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	mesh_instance.mesh = mesh
+	mesh_instance.position = local_position
+	mesh_instance.material_override = material
+	parent.add_child(mesh_instance)
+
+
+func _add_tool_cylinder(parent: Node3D, radius: float, height: float, local_position: Vector3, material: Material) -> void:
+	var mesh_instance := MeshInstance3D.new()
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = height
+	mesh_instance.mesh = mesh
+	mesh_instance.position = local_position
+	mesh_instance.material_override = material
+	parent.add_child(mesh_instance)
 
 
 func _create_customer_item(item_data: Dictionary) -> RigidBody3D:
@@ -297,6 +450,7 @@ func _create_ui() -> void:
 	ui_root = Control.new()
 	ui_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ui_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui_root.theme = _create_ui_theme()
 	layer.add_child(ui_root)
 
 	_create_top_bar()
@@ -318,6 +472,37 @@ func _panel(position: Vector2, size: Vector2, parent: Control = null) -> VBoxCon
 	box.add_theme_constant_override("separation", 8)
 	panel.add_child(box)
 	return box
+
+
+
+func _create_ui_theme() -> Theme:
+	var theme := Theme.new()
+	theme.set_color("font_color", "Button", Color("#dcece8"))
+	theme.set_color("font_hover_color", "Button", Color("#ffffff"))
+	theme.set_color("font_pressed_color", "Button", Color("#a8fff0"))
+	theme.set_color("font_disabled_color", "Button", Color("#71838a"))
+	theme.set_font_size("font_size", "Button", 13)
+	theme.set_stylebox("normal", "Button", _button_style(Color("#263942"), Color("#536f78")))
+	theme.set_stylebox("hover", "Button", _button_style(Color("#35535a"), Color("#72d6c6")))
+	theme.set_stylebox("pressed", "Button", _button_style(Color("#172b32"), Color("#72d6c6")))
+	theme.set_stylebox("disabled", "Button", _button_style(Color("#202b31"), Color("#3d4d54")))
+	theme.set_stylebox("focus", "Button", _button_style(Color("#263942"), Color("#9ce9dc")))
+	theme.set_color("font_color", "OptionButton", Color("#dcece8"))
+	theme.set_color("font_color", "SpinBox", Color("#f0f5f2"))
+	return theme
+
+
+func _button_style(background_color: Color, border_color: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = background_color
+	style.border_color = border_color
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(3)
+	style.content_margin_left = 10.0
+	style.content_margin_right = 10.0
+	style.content_margin_top = 6.0
+	style.content_margin_bottom = 6.0
+	return style
 
 
 func _panel_style() -> StyleBoxFlat:
@@ -953,6 +1138,27 @@ func _add_static_box(
 
 	add_child(body)
 	return body
+
+
+
+func _add_visual_box(box_name: String, size: Vector3, box_position: Vector3, box_material: Material) -> MeshInstance3D:
+	var mesh_instance := MeshInstance3D.new()
+	mesh_instance.name = box_name
+	var box_mesh := BoxMesh.new()
+	box_mesh.size = size
+	mesh_instance.mesh = box_mesh
+	mesh_instance.position = box_position
+	mesh_instance.material_override = box_material
+	add_child(mesh_instance)
+	return mesh_instance
+
+
+func _emissive_material(color: Color, energy: float) -> StandardMaterial3D:
+	var result := _material(color, 0.0, 0.42)
+	result.emission_enabled = true
+	result.emission = color
+	result.emission_energy_multiplier = energy
+	return result
 
 
 func _material(color: Color, metallic: float, roughness: float) -> StandardMaterial3D:

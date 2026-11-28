@@ -58,6 +58,7 @@ See [Controls and interaction](docs/SYSTEMS/CONTROLS.md).
 - [Controls and interaction](docs/SYSTEMS/CONTROLS.md)
 - [First customer cast](docs/SYSTEMS/CUSTOMERS.md)
 - [Development roadmap](docs/ROADMAP.md)
+- [Art direction](docs/ART_DIRECTION.md)
 
 ## Run the prototype
 
@@ -67,8 +68,8 @@ See [Controls and interaction](docs/SYSTEMS/CONTROLS.md).
 
 The first visitor arrives at 09:05. Use the appraisal buttons or click the physical instruments on the rear edge of the workbench. Inspect the item, read the estimated resale interval, enter your own loan offer, and negotiate. Accepted collateral appears in the inventory list on the left. Select an item and use the stash button to hide it before the inspector arrives at 12:30. The day closes at 18:00.
 
-The current visuals are greybox placeholders. The interaction and business systems are the focus of this first test build.
+The visual direction is a stylized, pixel-inspired low-poly 3D interior: a dark industrial palette, teal and amber practical lights, segmented wall panels, a detailed appraisal counter, storage units, and distinct instrument silhouettes. The current environment is built from procedural geometry and is an early art pass; bespoke pixel textures, character art, and final prop models are still planned.
 
 ## Development status
 
-**Playable systems prototype.** The project includes seven appraisal tools, ten customer profiles and ten items, scheduled arrivals, loan negotiation, a three-slot hidden stash, and a 12:30 compliance inspection. This prototype has not yet been launched and verified in the Godot editor.
+**Playable systems prototype with the first environment art pass underway.** The project includes seven appraisal tools, ten customer profiles and ten items, scheduled arrivals, loan negotiation, a three-slot hidden stash, and a 12:30 compliance inspection. This prototype has not yet been launched and verified in the Godot editor.

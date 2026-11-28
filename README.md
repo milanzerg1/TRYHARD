@@ -59,6 +59,16 @@ See [Controls and interaction](docs/SYSTEMS/CONTROLS.md).
 - [First customer cast](docs/SYSTEMS/CUSTOMERS.md)
 - [Development roadmap](docs/ROADMAP.md)
 
+## Run the prototype
+
+1. Download the repository as a ZIP or clone it.
+2. Open `project.godot` in **Godot 4.7**.
+3. Run the project (F6 from the main scene or F5 for the project).
+
+The first visitor arrives at 09:05. Use the appraisal buttons or click the physical instruments on the rear edge of the workbench. Inspect the item, read the estimated resale interval, enter your own loan offer, and negotiate. Accepted collateral appears in the inventory list on the left. Select an item and use the stash button to hide it before the inspector arrives at 12:30. The day closes at 18:00.
+
+The current visuals are greybox placeholders. The interaction and business systems are the focus of this first test build.
+
 ## Development status
 
-**Playable systems prototype.** The project includes seven appraisal tools, ten customer profiles and ten items, scheduled arrivals, loan negotiation, a limited hidden stash, and a 12:30 compliance inspection.
+**Playable systems prototype.** The project includes seven appraisal tools, ten customer profiles and ten items, scheduled arrivals, loan negotiation, a three-slot hidden stash, and a 12:30 compliance inspection. This prototype has not yet been launched and verified in the Godot editor.

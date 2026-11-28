@@ -1,6 +1,6 @@
 # TRYHARD
 
-**TRYHARD** is a single-player pawn shop simulator set in a dystopian future.
+**TRYHARD** is a single-player pawn shop simulator set in a dystopian future, built with **Godot 4.7**.
 
 You run an independent pawn shop in a city shaped by corporate power, debt, and a thriving grey market. People bring everyday possessions, consumer electronics, cybernetics, restricted technology, rare collectibles, and objects with dangerous histories. They need money; you decide whether the collateral is worth the risk.
 
@@ -14,6 +14,7 @@ The game is built around hands-on appraisal, player-controlled loan offers, nego
 4. **Customers are people, not vending machines.** Each has motives, financial pressure, knowledge, personality, and a reaction to the offer.
 5. **The shop is the whole stage.** Gameplay unfolds inside the pawn shop over consecutive workdays. The wider world reaches the player through customers, objects, calls, messages, and news.
 6. **Risk has layers.** Bad deals can hurt the finances, attract legal or physical trouble, or open larger storylines.
+7. **No visible player hands.** The player sees the shop from a first-person viewpoint and manipulates objects directly through mouse-led interactions.
 
 ## Core daily loop
 
@@ -26,14 +27,22 @@ The game is built around hands-on appraisal, player-controlled loan offers, nego
 7. Manage active loans, repayments, redemptions, expired pledges, and resale inventory.
 8. Close the shop, reconcile the books, and move to the next day.
 
+## Controls direction
+
+The camera is first-person, positioned at the shopkeeper's place. There is no visible body, arms, or hand model. The intended feel is direct and tactile: aim at an object, pick it up, move it, rotate or flip it, and place it on the workbench or a tool. The interaction philosophy takes inspiration from the mouse-driven object handling in Probably Stolen, while TRYHARD keeps its own first-person presentation and appraisal systems.
+
+See [Controls and interaction](docs/SYSTEMS/CONTROLS.md).
+
 ## Current project decisions
 
 - Genre: single-player tycoon / hands-on shop simulator.
 - Setting: futuristic dystopia.
-- Engine: **Godot 4.7**.
-- Initial implementation: Godot project with GDScript and native UI / 3D scenes as the prototype requires.
+- Engine: Godot 4.7.
 - Main location: the pawn shop; no free-roam city gameplay.
 - Structure: consecutive workdays.
+- Camera: first-person from behind the shop counter.
+- Player avatar: no visible body, arms, or hands.
+- Item interaction: mouse-led pickup, hold, move, rotate, flip, and place.
 - Appraisal interaction: hybrid manual inspection with tools and concise diagnostic results.
 - Valuation: an estimated **range**, not a single guaranteed price.
 - Loan offer: selected by the player, never automatically dictated by the valuation.
@@ -46,8 +55,9 @@ The game is built around hands-on appraisal, player-controlled loan offers, nego
 - [Game design overview](docs/GAME_DESIGN.md)
 - [Appraisal system](docs/SYSTEMS/APPRAISAL.md)
 - [Daily work cycle](docs/SYSTEMS/DAILY_LOOP.md)
+- [Controls and interaction](docs/SYSTEMS/CONTROLS.md)
 - [Development roadmap](docs/ROADMAP.md)
 
 ## Development status
 
-**Pre-production / project scaffold.** The next milestone is a small playable vertical slice focused on one customer, one collateral item, the appraisal workbench, a manually chosen loan offer, and the customer's response.
+**First prototype foundation.** The project now has a Godot 4.7 scaffold and a greybox first-person workbench for testing object pickup and manipulation. The next milestones are appraisal tools, evidence discovery, a value interval, and customer negotiation.

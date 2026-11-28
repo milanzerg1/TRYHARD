@@ -54,7 +54,24 @@ Mistakes can cause financial losses, legal trouble, physical danger, or story co
 ### 4.5 Day-by-day shop simulation
 The game is structured around consecutive workdays. The shop is the player's main and only physical gameplay location.
 
-## 5. Main gameplay systems
+## 5. Camera and physical interaction
+
+The game uses a first-person viewpoint from the shopkeeper's position behind the counter. There is no visible player body, arm rig, or hand animation. The goal is to keep attention on the objects, tools, customers, and workbench.
+
+The interaction should feel direct and mouse-led:
+- Aim at an object to target it.
+- Hold the primary mouse button to pick it up.
+- Move the view to reposition the held object in front of the camera.
+- Adjust its distance while holding it.
+- Rotate and flip it with dedicated controls.
+- Release to place it on the workbench or a compatible tool surface.
+- Use a secondary interaction for inspection or contextual actions.
+
+The design takes inspiration from the tactile, mouse-driven object handling in Probably Stolen, but does not copy its camera, presentation, content, or game systems. TRYHARD remains a first-person appraisal simulator.
+
+The player does not freely explore the city. Any camera movement is for looking around the shop and inspecting the immediate workspace, not for turning the game into an exploration game. Locomotion is intentionally out of scope for the first prototype.
+
+## 6. Main gameplay systems
 
 1. **Customers:** identity, personality, motives, finances, item knowledge, urgency, negotiation behaviour, and history.
 2. **Items:** category, condition, authenticity, materials, functionality, rarity, provenance, demand, hidden properties, and risks.
@@ -65,7 +82,7 @@ The game is structured around consecutive workdays. The shop is the player's mai
 7. **World events:** news, market shifts, inspections, shortages, corporate activity, and neighbourhood incidents.
 8. **Narrative consequences:** recurring customers, object histories, factions, and story threads.
 
-## 6. Risk model
+## 7. Risk model
 
 ### Financial risk
 Examples: overpaying for collateral, missing a defect, misjudging demand, tying up too much cash, or holding an item whose market price falls.
@@ -78,13 +95,13 @@ Some objects connect to larger events, organizations, or personal stories. Accep
 
 The three risk types can overlap in one item or transaction.
 
-## 7. Daily structure
+## 8. Daily structure
 
 A workday has a preparation phase, open-shop phase, and closing phase. Exact clock times and customer counts are tuning decisions, not yet locked.
 
 At opening, the player reviews cash, equipment, outstanding loans, deadlines, and relevant news. During business hours, customers arrive and the player handles appraisal, negotiation, payments, and sales. At closing, the player reconciles finances and reviews the day's outcomes. The next day can bring follow-ups and consequences.
 
-## 8. Scope boundaries
+## 9. Scope boundaries
 
 - No free-roam city.
 - No required trips outside the shop.
@@ -92,11 +109,15 @@ At opening, the player reviews cash, equipment, outstanding loans, deadlines, an
 - No automatic appraisal that removes player judgement.
 - No single scanner that solves every inspection.
 - No arbitrary hidden penalties without discoverable warning signs.
+- No visible player hands or body in the first-person view.
+- No player locomotion in the first prototype.
 
-## 9. First playable milestone
+## 10. First playable milestone
 
 Build a vertical slice that proves the core loop before expanding the world:
 - One small shop interior.
+- A first-person camera at the counter, with no visible avatar.
+- Direct mouse-led pickup, movement, rotation, flipping, and placement of objects.
 - One customer archetype.
 - One fully inspectable item with several hidden properties.
 - At least three distinct appraisal tools.
@@ -105,11 +126,12 @@ Build a vertical slice that proves the core loop before expanding the world:
 - Customer accept / counter / reject logic.
 - A minimal loan record and end-of-day summary.
 
-## 10. Open design questions
+## 11. Open design questions
 
 These remain intentionally undecided:
-- Engine and target platforms.
-- First-person versus another camera perspective.
+- Target platforms.
+- Exact limits for first-person look movement and whether the camera can be repositioned slightly around the counter.
+- Exact mouse and keyboard bindings after the first interaction test.
 - Exact workday length and customer pacing.
 - Loan term and interest-rate rules.
 - Whether selling forfeited items happens over the counter, through remote buyers, or both.

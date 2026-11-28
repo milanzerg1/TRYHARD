@@ -10,12 +10,23 @@ The project will be developed in small playable milestones. The goal is to prove
 - [x] Establish player-controlled loan offers and customer negotiation.
 - [x] Establish financial, legal / physical, and narrative risk.
 - [x] Choose engine: Godot 4.7.
-- [ ] Lock the first-person / camera and interaction direction.
+- [x] Choose first-person camera with no visible hands or player body.
+- [x] Choose mouse-led object manipulation inspired by Probably Stolen.
+- [ ] Lock exact control bindings after the first usability test.
 
-## Phase 1 — First playable appraisal
-- [ ] Create the Godot project and a small test shop / appraisal workspace.
-- [ ] Implement one inspectable item.
-- [ ] Implement item rotation and close inspection.
+## Phase 1 — First-person interaction prototype
+- [x] Create the Godot project scaffold.
+- [x] Add a greybox pawn-shop workbench.
+- [x] Add a first-person camera with no visible avatar.
+- [x] Add basic object pickup, hold, movement, rotation, flip, and placement.
+- [ ] Test the controller in Godot 4.7 and tune sensitivity / interaction distance.
+- [ ] Add object context actions and a clear inspection prompt.
+- [ ] Add a simple placement target for the workbench.
+
+**Exit criterion:** the player can pick up a small object, inspect it from different angles, rotate it, and place it back on the workbench without visible hands.
+
+## Phase 2 — First playable appraisal
+- [ ] Implement one inspectable item with hidden properties.
 - [ ] Implement at least three distinct appraisal tools.
 - [ ] Record discovered evidence.
 - [ ] Calculate and display an estimated resale-value interval.
@@ -23,7 +34,7 @@ The project will be developed in small playable milestones. The goal is to prove
 
 **Exit criterion:** a player can inspect one object in multiple ways and understand why its value estimate changes.
 
-## Phase 2 — First customer transaction
+## Phase 3 — First customer transaction
 - [ ] Implement one customer with a motive and a target loan amount.
 - [ ] Present the customer's request and item description.
 - [ ] Allow the player to enter a loan offer.
@@ -33,7 +44,7 @@ The project will be developed in small playable milestones. The goal is to prove
 
 **Exit criterion:** one complete pawn transaction can be played from customer arrival to accepted or rejected offer.
 
-## Phase 3 — Day and loan management
+## Phase 4 — Day and loan management
 - [ ] Add a start-of-day preparation screen or routine.
 - [ ] Add consecutive workdays and a closing phase.
 - [ ] Add loan deadlines, repayments, and redemption.
@@ -43,7 +54,7 @@ The project will be developed in small playable milestones. The goal is to prove
 
 **Exit criterion:** the player can run several days and the shop's financial state persists correctly.
 
-## Phase 4 — Customers and risk
+## Phase 5 — Customers and risk
 - [ ] Add multiple customer archetypes and personality variables.
 - [ ] Add customer knowledge, urgency, and negotiation behaviour.
 - [ ] Add financial traps and hidden item defects.
@@ -53,7 +64,7 @@ The project will be developed in small playable milestones. The goal is to prove
 
 **Exit criterion:** the same shop loop produces meaningfully different decisions and consequences.
 
-## Phase 5 — Business progression and world simulation
+## Phase 6 — Business progression and world simulation
 - [ ] Add equipment purchases and upgrades.
 - [ ] Add operating expenses and shop improvements.
 - [ ] Add market demand changes and news.

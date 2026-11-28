@@ -17,13 +17,13 @@ The project will be developed in small playable milestones. The goal is to prove
 ## Phase 1 — First-person interaction prototype
 - [x] Create the Godot project scaffold.
 - [x] Add a greybox pawn-shop workbench.
-- [x] Add a first-person camera with no visible avatar.
-- [x] Add basic object pickup, hold, movement, rotation, flip, and placement.
-- [ ] Test the controller in Godot 4.7 and tune sensitivity / interaction distance.
+- [x] Add a stationary first-person camera with no visible avatar.
+- [x] Add cursor-based object pickup, drag, rotation, flip, and placement.
+- [ ] Test the controller in Godot 4.7 and tune drag depth / placement behaviour.
 - [ ] Add object context actions and a clear inspection prompt.
 - [ ] Add a simple placement target for the workbench.
 
-**Exit criterion:** the player can pick up a small object, inspect it from different angles, rotate it, and place it back on the workbench without visible hands.
+**Exit criterion:** the player can pick up a small object, move it around the workbench with the cursor, inspect it from different angles, rotate it, and place it without visible hands.
 
 ## Phase 2 — First playable appraisal
 - [ ] Implement one inspectable item with hidden properties.

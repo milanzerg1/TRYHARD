@@ -2,31 +2,30 @@
 
 ## Design intent
 
-TRYHARD is first-person, but the player has no visible body, arms, or hands. The camera represents the shopkeeper's viewpoint from behind the counter. The player manipulates objects directly, with mouse-led interactions inspired by the object handling in Probably Stolen.
+TRYHARD is first-person, but the player has no visible body, arms, or hands. The camera is fixed at the shopkeeper's position behind the counter. The mouse cursor is the main interaction instrument.
 
-This is an interaction reference, not a feature-by-feature copy. TRYHARD keeps its own first-person camera, appraisal workbench, tool behaviour, and loan simulation.
+The control feel takes inspiration from the direct item handling in Probably Stolen: click and drag objects, rotate them while held, flip them, and place them where needed. TRYHARD adapts that interaction to a first-person workbench rather than copying the reference game's camera or full design.
 
 ## Prototype controls
 
 | Input | Action |
 | --- | --- |
-| Mouse movement | Look around from the shopkeeper's position |
-| Centre reticle | Aim at an object |
-| Hold left mouse button | Pick up a targeted object |
-| Move mouse while holding | Reposition the held object in front of the camera |
-| Mouse wheel while holding | Move the object closer or farther away |
-| Q / E while holding | Rotate the object |
-| F while holding | Flip the object |
-| Release left mouse button | Drop / place the object |
+| Mouse movement | Move the cursor and drag a held object across the workspace |
+| Left mouse button (hold) | Pick up / hold a targeted item |
+| Release left mouse button | Place the held item |
+| Mouse wheel while holding | Rotate the held object |
+| Middle mouse button while holding | Flip the held object |
+| Q / E while holding | Fine rotation around the object's vertical axis |
+| F while holding | Flip the held object |
 | Right mouse button | Request an inspection prompt for the targeted object |
-| Escape | Release / recapture the mouse |
+| Escape | Cancel the current hold / release the item |
 
-Bindings are provisional and may change after the first playtest. There is no WASD movement in the first prototype: the player remains at the counter and looks around the immediate shop workspace.
+Bindings are provisional and may change after the first usability test. There is no WASD movement and no free camera look in the first prototype. The player stays at the counter and works with the objects in the visible workspace.
 
 ## Interaction rules
 
 - Only objects marked as grabbable can be picked up.
-- The item follows a stable point in front of the camera while held.
+- The item follows the cursor ray at its original viewing depth while held.
 - The player can rotate and flip the item without a visible hand model.
 - Releasing the item returns it to physics and collision.
 - Tools will later use the same direct interaction language: pick up a tool, bring it to the object or select a tool action, and receive a concise result.
@@ -39,7 +38,7 @@ Bindings are provisional and may change after the first playtest. There is no WA
 - Keep keyboard shortcuts simple and rebindable later.
 - Display concise contextual hints rather than requiring memorization.
 - Avoid pixel-perfect hotspots and long precision minigames.
-- Avoid camera motion that causes unnecessary motion sickness; sensitivity and look limits must be tuned in playtests.
+- Avoid unnecessary camera motion; the static viewpoint keeps the focus on object handling.
 
 ## Reference
 

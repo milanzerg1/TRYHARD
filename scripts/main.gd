@@ -136,6 +136,7 @@ func _create_player() -> void:
 	camera.position = Vector3(0.0, 1.62, 0.0)
 	camera.current = true
 	camera.fov = 72.0
+	camera.rotation.x = deg_to_rad(-8.0)
 	player.add_child(camera)
 	add_child(player)
 
@@ -505,10 +506,15 @@ func _activate_customer(customer: Dictionary) -> void:
 	offer_spin.value = int(current_customer["minimum_offer"]) * 0.8
 	_update_customer_ui()
 	_update_appraisal_ui()
+	_update_tool_buttons()
+	_update_queue_ui()
 	_set_status("%s подошёл к стойке." % str(current_customer["name"]))
 
 
 func _finish_customer(message: String) -> void:
+	var player := get_node_or_null("ShopkeeperView")
+	if player != null:
+		player.call("force_release_for_transaction")
 	if is_instance_valid(current_item_node):
 		current_item_node.queue_free()
 	current_item_node = null
@@ -529,6 +535,7 @@ func _finish_customer(message: String) -> void:
 	else:
 		_update_customer_ui()
 		_update_appraisal_ui()
+	_update_tool_buttons()
 	_update_queue_ui()
 
 
@@ -605,10 +612,17 @@ func _complete_deal(amount: int) -> void:
 		return
 
 	cash -= amount
+	var contraband_known := false
+	for tool_id in discovered:
+		var finding: Dictionary = discovered[tool_id]
+		var risk_text := str(finding.get("risk", "")).to_lower()
+		if risk_text.contains("запрещ") or risk_text.contains("украден") or risk_text.contains("военн") or risk_text.contains("корпоративн") or risk_text.contains("ограниченного оборота"):
+			contraband_known = true
 	var item_record := {
 		"item_id": str(current_item["id"]),
 		"name": str(current_item["name"]),
 		"contraband": bool(current_item["contraband"]),
+		"flagged": contraband_known,
 		"stashed": false,
 		"loan_amount": amount,
 		"day": day_number,
@@ -636,7 +650,7 @@ func _run_inspection() -> void:
 		inspector_visual.queue_free()
 	inspector_visual = _create_customer_visual({}, true)
 
-	var confiscated: Array[String] = []
+	var confiscated := PackedStringArray()
 	for index in range(shop_inventory.size() - 1, -1, -1):
 		var record: Dictionary = shop_inventory[index]
 		if bool(record["contraband"]) and not bool(record["stashed"]):
@@ -710,7 +724,7 @@ func _retrieve_selected() -> void:
 	var node: Variant = record.get("node")
 	if is_instance_valid(node):
 		(node as Node3D).visible = true
-	(node as Node3D).position = Vector3(-1.20 + float(index % 5) * 0.48, 1.36, -1.95)
+		(node as Node3D).position = Vector3(-1.20 + float(index % 5) * 0.48, 1.36, -1.95)
 	shop_inventory[index] = record
 	_update_inventory_ui()
 	_set_status("%s извлечён из тайника. Теперь он виден проверяющему." % str(record["name"]))
@@ -730,7 +744,7 @@ func _update_inventory_ui() -> void:
 	for index in range(shop_inventory.size()):
 		var record: Dictionary = shop_inventory[index]
 		var prefix := "[ТАЙНИК] " if bool(record["stashed"]) else ""
-		var warning := "  ·  КОНТРАБАНДА" if bool(record["contraband"]) else ""
+		var warning := "  ·  ЕСТЬ ПОДОЗРЕНИЯ" if bool(record.get("flagged", false)) else ""
 		inventory_option.add_item(prefix + str(record["name"]) + warning)
 		if bool(record["stashed"]):
 			stash_count += 1
@@ -754,6 +768,7 @@ func _close_day() -> void:
 	if day_closed:
 		return
 	day_closed = true
+	waiting_customers.clear()
 	if not current_customer.is_empty():
 		_finish_customer("Ломбард закрылся. Клиенту предложено вернуться завтра.")
 	next_day_button.visible = true
@@ -783,6 +798,7 @@ func _update_all_ui() -> void:
 	_update_appraisal_ui()
 	_update_queue_ui()
 	_update_inventory_ui()
+	_update_tool_buttons()
 
 
 func _update_time_ui() -> void:
@@ -833,7 +849,7 @@ func _update_appraisal_ui() -> void:
 	var value_range := _calculate_value_range()
 	value_label.text = "%s – %s ₡" % [_format_money(value_range.x), _format_money(value_range.y)]
 
-	var risks: Array[String] = []
+	var risks := PackedStringArray()
 	for tool_id in discovered:
 		var finding: Dictionary = discovered[tool_id]
 		var risk_text := str(finding.get("risk", ""))
@@ -847,6 +863,7 @@ func _update_appraisal_ui() -> void:
 
 	var lines := PackedStringArray()
 	if discovered.is_empty():
+		lines.append("От клиента: " + str(current_item.get("description", "")))
 		lines.append("Пока доступна только первичная оценка. Выбери инструмент.")
 	else:
 		for tool_data in DATA.TOOLS:
@@ -868,10 +885,11 @@ func _update_tool_buttons() -> void:
 
 func _update_queue_ui() -> void:
 	if is_instance_valid(queue_label):
-		queue_label.text = "В очереди: %d   ·   Запланировано: %d / 10" % [
-			waiting_customers.size(),
-			next_customer_index
-		]
+		var next_visit := "посетителей больше нет"
+	if next_customer_index < DATA.CUSTOMERS.size():
+		var next_arrival := int(DATA.CUSTOMERS[next_customer_index]["arrival_minute"])
+		next_visit = "следующий в %02d:%02d" % [DAY_START_HOUR + int(next_arrival / 60), next_arrival % 60]
+	queue_label.text = "В очереди: %d   ·   %s" % [waiting_customers.size(), next_visit]
 
 
 func _update_inspector_status() -> void:

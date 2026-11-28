@@ -56,8 +56,9 @@ See [Controls and interaction](docs/SYSTEMS/CONTROLS.md).
 - [Appraisal system](docs/SYSTEMS/APPRAISAL.md)
 - [Daily work cycle](docs/SYSTEMS/DAILY_LOOP.md)
 - [Controls and interaction](docs/SYSTEMS/CONTROLS.md)
+- [First customer cast](docs/SYSTEMS/CUSTOMERS.md)
 - [Development roadmap](docs/ROADMAP.md)
 
 ## Development status
 
-**First prototype foundation.** The project now has a Godot 4.7 scaffold and a greybox first-person workbench for testing object pickup and manipulation. The next milestones are appraisal tools, evidence discovery, a value interval, and customer negotiation.
+**Playable systems prototype.** The project includes seven appraisal tools, ten customer profiles and ten items, scheduled arrivals, loan negotiation, a limited hidden stash, and a 12:30 compliance inspection.

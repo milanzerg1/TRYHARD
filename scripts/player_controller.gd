@@ -97,6 +97,18 @@ func _try_pick_up() -> void:
 		held_item.collision_mask = 0
 
 
+func force_release_for_transaction() -> void:
+	if not is_instance_valid(held_item):
+		held_item = null
+		return
+	var released_item := held_item
+	held_item = null
+	released_item.collision_layer = saved_collision_layer
+	released_item.collision_mask = saved_collision_mask
+	released_item.gravity_scale = 1.0
+	released_item.freeze = false
+
+
 func _drop_item() -> void:
 	if not is_instance_valid(held_item):
 		held_item = null

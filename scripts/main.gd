@@ -1,6 +1,7 @@
 extends Node3D
 
 const PLAYER_CONTROLLER := preload("res://scripts/player_controller.gd")
+const PIXEL_SHADER := preload("res://shaders/pixel_crisp.gdshader")
 const DATA := preload("res://data/game_content.gd")
 
 const DAY_START_HOUR := 9
@@ -55,6 +56,7 @@ func _ready() -> void:
 	_create_room()
 	_create_physical_tools()
 	_create_player()
+	_create_pixel_pass()
 	_create_ui()
 	_update_all_ui()
 
@@ -439,6 +441,24 @@ func _create_customer_visual(customer: Dictionary, is_inspector: bool = false) -
 
 	add_child(figure)
 	return figure
+
+
+func _create_pixel_pass() -> void:
+	var pixel_layer := CanvasLayer.new()
+	pixel_layer.name = "WorldPixelPass"
+	pixel_layer.layer = 5
+	add_child(pixel_layer)
+
+	var pixel_rect := ColorRect.new()
+	pixel_rect.name = "PixelationOverlay"
+	pixel_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	pixel_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var pixel_material := ShaderMaterial.new()
+	pixel_material.shader = PIXEL_SHADER
+	pixel_material.set_shader_parameter("pixel_size", 3.0)
+	pixel_material.set_shader_parameter("color_steps", 32.0)
+	pixel_rect.material = pixel_material
+	pixel_layer.add_child(pixel_rect)
 
 
 func _create_ui() -> void:

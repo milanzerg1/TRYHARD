@@ -4,7 +4,7 @@
 
 TRYHARD uses a first-person 3D presentation with a deliberately pixel-inspired, low-poly visual language. The player remains stationary behind the counter, with no visible hands or body. The room, visitors, instruments, and collateral carry the visual storytelling.
 
-The goal is not to imitate a 2D pixel-art game by flattening the camera. It is to combine chunky silhouettes, crisp edges, restrained materials, readable value contrast, and a carefully limited palette in a 3D shop environment.
+The goal is not to imitate a 2D pixel-art game by flattening the camera. It is to combine chunky silhouettes, crisp edges, restrained materials, readable value contrast, and a carefully limited palette in a 3D shop environment. A subtle 3-pixel world pass with restrained color quantization gives the 3D scene a cohesive pixel rhythm; the UI is rendered above that pass so text and controls remain sharp.
 
 ## Palette
 
@@ -38,7 +38,7 @@ The UI should feel like durable industrial software rather than a generic sci-fi
 
 ## Production order
 
-1. Establish the shop architecture, counter, lighting, and UI palette.
+1. Establish the shop architecture, counter, lighting, UI palette, and world-only pixel pass.
 2. Replace generic item primitives with recognizable silhouettes and distinct detail kits.
 3. Give the seven appraisal tools functional silhouettes and interaction feedback.
 4. Improve customer silhouettes, clothing layers, and facial readability.

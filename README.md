@@ -68,7 +68,7 @@ See [Controls and interaction](docs/SYSTEMS/CONTROLS.md).
 
 The first visitor arrives at 09:05. Use the appraisal buttons or click the physical instruments on the rear edge of the workbench. Inspect the item, read the estimated resale interval, enter your own loan offer, and negotiate. Accepted collateral appears in the inventory list on the left. Select an item and use the stash button to hide it before the inspector arrives at 12:30. The day closes at 18:00.
 
-The visual direction is a stylized, pixel-inspired low-poly 3D interior: a dark industrial palette, teal and amber practical lights, segmented wall panels, a detailed appraisal counter, storage units, and distinct instrument silhouettes. The current environment is built from procedural geometry and is an early art pass; bespoke pixel textures, character art, and final prop models are still planned.
+The visual direction is a stylized, pixel-inspired low-poly 3D interior: a dark industrial palette, teal and amber practical lights, segmented wall panels, a detailed appraisal counter, storage units, and distinct instrument silhouettes. A subtle pixelation and palette-limiting pass is applied to the 3D world while the interface stays crisp. The current environment is built from procedural geometry and is an early art pass; bespoke pixel textures, character art, and final prop models are still planned.
 
 ## Development status
 

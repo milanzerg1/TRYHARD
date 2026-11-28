@@ -9,11 +9,11 @@ The project will be developed in small playable milestones. The goal is to prove
 - [x] Establish estimated resale-value intervals.
 - [x] Establish player-controlled loan offers and customer negotiation.
 - [x] Establish financial, legal / physical, and narrative risk.
-- [ ] Choose engine, target platform, and technical constraints.
+- [x] Choose engine: Godot 4.7.
 - [ ] Lock the first-person / camera and interaction direction.
 
 ## Phase 1 — First playable appraisal
-- [ ] Create a small test shop or appraisal workspace.
+- [ ] Create the Godot project and a small test shop / appraisal workspace.
 - [ ] Implement one inspectable item.
 - [ ] Implement item rotation and close inspection.
 - [ ] Implement at least three distinct appraisal tools.
@@ -65,4 +65,5 @@ The project will be developed in small playable milestones. The goal is to prove
 - Keep gameplay systems data-driven where practical.
 - Make risks discoverable and consequences legible.
 - Avoid adding open-world features that dilute the shop simulation.
-- Do not lock technical choices until the first playable scope and target platform are agreed.
+- Keep the implementation compatible with Godot 4.7.
+- Do not expand scope before the first playable appraisal-and-loan loop is fun.

@@ -30,6 +30,8 @@ The game is built around hands-on appraisal, player-controlled loan offers, nego
 
 - Genre: single-player tycoon / hands-on shop simulator.
 - Setting: futuristic dystopia.
+- Engine: **Godot 4.7**.
+- Initial implementation: Godot project with GDScript and native UI / 3D scenes as the prototype requires.
 - Main location: the pawn shop; no free-roam city gameplay.
 - Structure: consecutive workdays.
 - Appraisal interaction: hybrid manual inspection with tools and concise diagnostic results.
@@ -48,6 +50,4 @@ The game is built around hands-on appraisal, player-controlled loan offers, nego
 
 ## Development status
 
-**Pre-production / design foundation.** The next milestone is a small playable vertical slice focused on one customer, one collateral item, the appraisal workbench, a manually chosen loan offer, and the customer's response.
-
-No engine or technology stack has been locked in yet.
+**Pre-production / project scaffold.** The next milestone is a small playable vertical slice focused on one customer, one collateral item, the appraisal workbench, a manually chosen loan offer, and the customer's response.

@@ -17,10 +17,12 @@ The former 3D greybox remains in `scenes/main.tscn` and `scripts/main.gd` as a h
 - A resale-value interval that updates as inspection evidence is discovered.
 - Player-entered loan amount, interest and duration.
 - Accept / counter / reject negotiation.
-- Cash balance and accepted collateral inventory.
+- Cash balance and accepted collateral inventory with borrower and contract records.
+- Full loan lifecycle: redemption, paid extension, overdue state, one-day grace period, 5% late fee, forfeiture and transfer of ownership to the shop.
+- Forfeited collateral can be sold from storage; the suggested price is based on the saved appraisal interval and can be edited by the player.
 - Three-slot hidden stash.
 - Compliance inspector at 12:30; visible contraband is confiscated and fined.
-- Consecutive 09:00–18:00 workdays.
+- Consecutive 09:00–18:00 workdays; loan maturities are processed when a day closes.
 
 ## Controls
 

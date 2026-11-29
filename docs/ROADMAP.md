@@ -15,7 +15,8 @@
 - [ ] Verify the active scene in Godot 4.7 and fix any parser/runtime issues.
 - [ ] Add distinct character portrait expressions and customer mood states.
 - [ ] Add tool-specific inspection interactions, scan overlays and progress.
-- [ ] Add the complete loan lifecycle: repayment, redemption, extension, default and forfeiture.
-- [ ] Add end-of-day accounting, expenses and resale.
+- [x] Add the complete loan lifecycle: redemption, paid extension, overdue grace period, default, forfeiture and ownership transfer.
+- [x] Add collateral resale from storage with an editable sale price based on the appraisal interval.
+- [ ] Add end-of-day accounting and operating expenses.
 - [ ] Add customer memory, recurring visitors and more nuanced negotiation.
 - [ ] Add shop upgrades and expanded storage.

@@ -620,33 +620,87 @@ func _open_contract() -> void:
     _button(modal_footer, "ОСМОТР", Callable(self, "_open_inspection"), 100, 34)
 
 func _open_storage() -> void:
-    _open_window("ХРАНИЛИЩЕ / ИНВЕНТАРЬ ЗАЛОГОВ", "storage")
-    modal_body.add_child(_label("Тайник вмещает до %d предметов. Предметы в тайнике защищены от плановой проверки." % GAME.STASH_CAPACITY, 12, C_MUTED))
+    _open_window("ХРАНИЛИЩЕ / ДОГОВОРЫ И ЗАЛОГИ", "storage")
+    modal_body.add_child(_label("Тайник вмещает до %d предметов и защищает спрятанные вещи от плановой проверки." % GAME.STASH_CAPACITY, 12, C_MUTED))
     if inventory.is_empty():
-        modal_body.add_child(_label("Хранилище пусто. Принятые залоги появятся здесь после заключения сделки.", 14))
+        modal_body.add_child(_label("Хранилище пусто. Новые залоги появятся после заключения договора.", 14))
     var grid := GridContainer.new()
-    grid.columns = 3
+    grid.columns = 2
     grid.add_theme_constant_override("h_separation", 10)
     grid.add_theme_constant_override("v_separation", 10)
     modal_body.add_child(grid)
     for i in range(inventory.size()):
         var record: Dictionary = inventory[i]
-        var card := _panel(grid, Rect2(0, 0, 320, 160), C_PANEL_DARK, C_LINE)
+        var status := str(record.get("status", "active"))
+        var card_border := C_AMBER if status == "forfeited" else C_LINE
+        var card := _panel(grid, Rect2(0, 0, 500, 238), C_PANEL_DARK, card_border)
         var img := TextureRect.new()
         img.texture = _item_texture(str(record["item_id"]))
-        img.custom_minimum_size = Vector2(110, 82)
+        img.custom_minimum_size = Vector2(150, 88)
         img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
         img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
         img.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
         card.add_child(img)
-        card.add_child(_label(str(record["name"]), 13))
-        card.add_child(_label("Займ: %s ₡ · %d%% · %d дней" % [_money(int(record["loan_amount"])), int(record["interest"]), int(record["duration_days"])], 10, C_MUTED))
-        var is_hidden := bool(record["stashed"])
-        card.add_child(_label("СТАТУС: " + ("ТАЙНИК" if is_hidden else "ВИТРИНА"), 10, C_AMBER if is_hidden else C_MUTED))
+        card.add_child(_label(str(record["name"]), 14))
+        card.add_child(_label("Заёмщик: %s · выдано %s ₡" % [
+            str(record.get("customer_name", "Неизвестный клиент")),
+            _money(int(record["loan_amount"]))
+        ], 10, C_MUTED))
+        card.add_child(_label("Ставка %d%% · срок %d дней · продлений %d" % [
+            int(record["interest"]), int(record["duration_days"]),
+            int(record.get("extension_count", 0))
+        ], 10, C_MUTED))
+        card.add_child(_label(_loan_status_label(record), 11, C_AMBER if status != "active" else C_TEAL))
+
         var index := i
-        _button(card, "ДОСТАТЬ" if is_hidden else "СПРЯТАТЬ", func(): _set_stashed(index, not is_hidden), 130, 27)
+        if status == "active" or status == "overdue":
+            var due_amount := _loan_amount_due(record)
+            card.add_child(_label("Полный выкуп: %s ₡" % _money(due_amount), 14, C_AMBER))
+            if status == "active":
+                card.add_child(_label("До срока возврата: %d дн. (день %d)" % [
+                    maxi(0, int(record.get("due_day", day_number)) - day_number),
+                    int(record.get("due_day", day_number))
+                ], 10, C_MUTED))
+            else:
+                card.add_child(_label("Льготный день. Пеня включена в сумму выкупа.", 10, C_RED))
+            _button(card, "ВЫКУПИТЬ · %s ₡" % _money(due_amount), func(): _redeem_collateral(index), 210, 30)
+            _button(card, "ПРОДЛИТЬ · %s ₡" % _money(_extension_fee(record)), func(): _extend_loan(index), 210, 30)
+        elif status == "forfeited":
+            card.add_child(_label("Залог перешёл в собственность ломбарда. Установи цену продажи.", 10, C_AMBER))
+            var sale_price_spin := SpinBox.new()
+            sale_price_spin.min_value = 50
+            sale_price_spin.max_value = 999999
+            sale_price_spin.step = 25
+            sale_price_spin.suffix = " ₡"
+            sale_price_spin.value = int(record.get("sale_price", 50))
+            card.add_child(sale_price_spin)
+            _button(card, "ПРОДАТЬ ЗА УКАЗАННУЮ СУММУ", func(): _sell_collateral(index, int(sale_price_spin.value)), 250, 30)
+
+        var is_hidden := bool(record.get("stashed", false))
+        _button(card, "ДОСТАТЬ ИЗ ТАЙНИКА" if is_hidden else "СПРЯТАТЬ В ТАЙНИК",
+            func(): _set_stashed(index, not is_hidden), 190, 27)
 
     _button(modal_footer, "ЗАКРЫТЬ", Callable(self, "_close_window"), 100, 34)
+
+func _loan_interest_amount(record: Dictionary) -> int:
+    return maxi(0, int(round(float(record.get("loan_amount", 0)) * float(record.get("interest", 0)) / 100.0)))
+
+func _loan_amount_due(record: Dictionary) -> int:
+    var principal_and_interest := int(record.get("loan_total", int(record.get("loan_amount", 0)) + _loan_interest_amount(record)))
+    return principal_and_interest + int(record.get("late_fee", 0))
+
+func _extension_fee(record: Dictionary) -> int:
+    return _loan_interest_amount(record) + int(record.get("late_fee", 0))
+
+func _loan_status_label(record: Dictionary) -> String:
+    var status := str(record.get("status", "active"))
+    if status == "active":
+        return "ДОГОВОР АКТИВЕН · ДО ДНЯ %d" % int(record.get("due_day", day_number))
+    if status == "overdue":
+        return "ПРОСРОЧЕНО · ОДИН ЛЬГОТНЫЙ ДЕНЬ"
+    if status == "forfeited":
+        return "НЕ ВЫКУПЛЕНО · СОБСТВЕННОСТЬ ЛОМБАРДА"
+    return "СТАТУС НЕ ОПРЕДЕЛЁН"
 
 func _risk_list() -> PackedStringArray:
     var result := PackedStringArray()
@@ -719,21 +773,88 @@ func _complete_deal(amount: int) -> void:
         var risk := str(evidence[id].get("risk", "")).to_lower()
         if risk.contains("запрещ") or risk.contains("украден") or risk.contains("корпоративн") or risk.contains("военн") or risk.contains("регулируемый"):
             flagged = true
+    var estimate := _value_range()
+    var interest_amount := int(round(float(amount) * float(pending_interest) / 100.0))
     inventory.append({
         "item_id": str(current_item["id"]),
         "name": str(current_item["name"]),
+        "customer_name": str(current_customer.get("name", "Неизвестный клиент")),
         "contraband": bool(current_item["contraband"]),
         "flagged": flagged,
         "stashed": false,
         "loan_amount": amount,
         "interest": pending_interest,
         "duration_days": pending_days,
-        "day": day_number
+        "day": day_number,
+        "due_day": day_number + pending_days,
+        "loan_total": amount + interest_amount,
+        "late_fee": 0,
+        "status": "active",
+        "owner": "borrower",
+        "extension_count": 0,
+        "estimated_low": estimate.x,
+        "estimated_high": estimate.y,
+        "sale_price": maxi(50, int(round(float(estimate.x + estimate.y) * 0.425)))
     })
     cash -= amount
     _finish_customer("Залог принят: %s. Выдано %s ₡." % [str(current_item["name"]), _money(amount)])
     _close_window()
     _refresh_all()
+
+func _redeem_collateral(index: int) -> void:
+    if index < 0 or index >= inventory.size():
+        return
+    var record: Dictionary = inventory[index]
+    var status := str(record.get("status", "active"))
+    if status != "active" and status != "overdue":
+        return
+    var total := _loan_amount_due(record)
+    var borrower := str(record.get("customer_name", "Клиент"))
+    var item_name := str(record.get("name", "предмет"))
+    cash += total
+    inventory.remove_at(index)
+    _refresh_all()
+    _open_storage()
+    _set_status("%s вернулся и погасил %s ₡. «%s» возвращён владельцу." % [
+        borrower, _money(total), item_name
+    ])
+
+func _extend_loan(index: int) -> void:
+    if index < 0 or index >= inventory.size():
+        return
+    var record: Dictionary = inventory[index]
+    var status := str(record.get("status", "active"))
+    if status != "active" and status != "overdue":
+        return
+    var fee := _extension_fee(record)
+    cash += fee
+    record["due_day"] = day_number + int(record.get("duration_days", pending_days))
+    record["status"] = "active"
+    record["late_fee"] = 0
+    record["extension_count"] = int(record.get("extension_count", 0)) + 1
+    _refresh_all()
+    _open_storage()
+    _set_status("%s продлил договор на %d дней и выплатил %s ₡ процентов и пени." % [
+        str(record.get("customer_name", "Клиент")),
+        int(record.get("duration_days", pending_days)),
+        _money(fee)
+    ])
+
+func _sell_collateral(index: int, sale_price: int) -> void:
+    if index < 0 or index >= inventory.size():
+        return
+    var record: Dictionary = inventory[index]
+    if str(record.get("status", "")) != "forfeited":
+        return
+    var item_name := str(record.get("name", "Предмет"))
+    var final_price := maxi(50, sale_price)
+    cash += final_price
+    inventory.remove_at(index)
+    _refresh_all()
+    _open_storage()
+    _set_status("%s продан за %s ₡. Деньги зачислены в кассу." % [
+        item_name, _money(final_price)
+    ])
 
 func _decline_customer() -> void:
     var name := str(current_customer.get("name", "Клиент"))
@@ -812,14 +933,45 @@ func _run_inspection() -> void:
         ])
     _refresh_all()
 
+func _process_loan_maturities() -> String:
+    var overdue_names := PackedStringArray()
+    var forfeited_names := PackedStringArray()
+    for i in range(inventory.size()):
+        var record: Dictionary = inventory[i]
+        var status := str(record.get("status", "active"))
+        var due_day := int(record.get("due_day", day_number))
+        if status == "active" and day_number >= due_day:
+            record["status"] = "overdue"
+            record["late_fee"] = int(round(float(record.get("loan_amount", 0)) * 0.05))
+            overdue_names.append(str(record.get("name", "Предмет")))
+        elif status == "overdue" and day_number > due_day:
+            record["status"] = "forfeited"
+            record["owner"] = "pawn_shop"
+            record["forfeiture_day"] = day_number
+            var low := int(record.get("estimated_low", 50))
+            var high := int(record.get("estimated_high", low + 100))
+            record["sale_price"] = maxi(50, int(round(float(low + high) * 0.425)))
+            forfeited_names.append(str(record.get("name", "Предмет")))
+
+    var messages := PackedStringArray()
+    if not overdue_names.is_empty():
+        messages.append("Просрочка: %s. Начислена пеня 5%%; на выкуп или продление остался один день." % ", ".join(overdue_names))
+    if not forfeited_names.is_empty():
+        messages.append("Право собственности перешло ломбарду: %s. Предметы выставлены на продажу." % ", ".join(forfeited_names))
+    return " ".join(messages)
+
 func _close_day() -> void:
     if day_closed:
         return
     day_closed = true
+    var loan_report := _process_loan_maturities()
     customer_queue.clear()
     if not current_customer.is_empty():
         _finish_customer("Ломбард закрылся. Клиенту предложено вернуться завтра.")
-    _set_status("День %d завершён. Касса: %s ₡." % [day_number, _money(cash)])
+    var closing_message := "День %d завершён. Касса: %s ₡." % [day_number, _money(cash)]
+    if not loan_report.is_empty():
+        closing_message += " " + loan_report
+    _set_status(closing_message)
     if is_instance_valid(day_button):
         day_button.visible = true
 
@@ -873,14 +1025,23 @@ func _update_item_status() -> void:
     item_view.texture = _item_texture(str(current_item["id"]))
 
 func _update_inventory() -> void:
-    inventory_status.text = "%d предметов  ·  тайник %d/%d" % [
-        inventory.size(), _stash_count(), GAME.STASH_CAPACITY
+    var active_loans := 0
+    var resale_items := 0
+    for record in inventory:
+        if str(record.get("status", "active")) == "forfeited":
+            resale_items += 1
+        else:
+            active_loans += 1
+    inventory_status.text = "%d вещей · %d договоров · %d к продаже · тайник %d/%d" % [
+        inventory.size(), active_loans, resale_items, _stash_count(), GAME.STASH_CAPACITY
     ]
     for i in range(inventory_slots.size()):
         var slot := inventory_slots[i]
         if i < inventory.size():
             var record: Dictionary = inventory[i]
-            slot.text = str(record["name"]) + ("\nТАЙНИК" if bool(record["stashed"]) else "\nВИТРИНА")
+            var status := str(record.get("status", "active"))
+            var marker := "К ПРОДАЖЕ" if status == "forfeited" else ("ТАЙНИК" if bool(record.get("stashed", false)) else "ЗАЛОГ")
+            slot.text = str(record["name"]) + "\n" + marker
             slot.disabled = false
         else:
             slot.text = "ПУСТО"

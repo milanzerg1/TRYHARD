@@ -86,7 +86,7 @@ func _ready() -> void:
 func _load_atlas() -> bool:
     var encoded := ""
     for filename in ATLAS_PATHS:
-        var path := "res://art/" + filename
+        var path: String = "res://art/" + str(filename)
         if not FileAccess.file_exists(path):
             push_error("Missing pixel-art atlas part: " + path)
             return false

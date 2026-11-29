@@ -246,18 +246,18 @@ func _build_customer_and_item() -> void:
     bubble.add_child(speech_text)
 
     var item_frame := PanelContainer.new()
-    item_frame.position = Vector2(570, 431)
-    item_frame.size = Vector2(140, 72)
+    item_frame.position = Vector2(560, 414)
+    item_frame.size = Vector2(160, 105)
     item_frame.add_theme_stylebox_override("panel", _style(Color("#203936"), C_AMBER, 3))
     add_child(item_frame)
     var item_stage := Control.new()
-    item_stage.position = Vector2(570, 431)
-    item_stage.size = Vector2(140, 72)
+    item_stage.position = Vector2(560, 414)
+    item_stage.size = Vector2(160, 105)
     item_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(item_stage)
     item_view = TextureRect.new()
-    item_view.position = Vector2(38, 4)
-    item_view.size = Vector2(64, 64)
+    item_view.position = Vector2(40, 10)
+    item_view.size = Vector2(80, 84)
     item_view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
     item_view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
     item_view.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -266,7 +266,7 @@ func _build_customer_and_item() -> void:
     item_stage.add_child(item_view)
 
 func _build_tool_strip() -> void:
-    var box := _panel(self, Rect2(284, 566, 708, 50), C_PANEL_DARK, C_LINE)
+    var box := _panel(self, Rect2(284, 554, 708, 64), C_PANEL_DARK, C_LINE)
     var row := HBoxContainer.new()
     row.add_theme_constant_override("separation", 5)
     box.add_child(row)
@@ -274,11 +274,12 @@ func _build_tool_strip() -> void:
     for i in range(GAME.TOOLS.size()):
         var tool: Dictionary = GAME.TOOLS[i]
         var button := Button.new()
-        button.custom_minimum_size = Vector2(94, 34)
+        button.custom_minimum_size = Vector2(94, 46)
         button.icon = _tool_texture(i)
         button.expand_icon = true
         button.text = str(tool["name"]).to_upper()
         button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
         button.add_theme_font_size_override("font_size", 9)
         button.add_theme_color_override("font_color", C_TEXT)
         button.add_theme_stylebox_override("normal", _style(C_PANEL_LIGHT, C_LINE, 3))
@@ -355,12 +356,13 @@ func _process(delta: float) -> void:
     _update_time()
 
 func _unhandled_input(event: InputEvent) -> void:
+    if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+        _close_window()
+        return
     if modal_layer != null:
         return
     if event is InputEventKey and event.pressed and not event.echo:
         match event.keycode:
-            KEY_ESCAPE:
-                _close_window()
             KEY_C:
                 _open_customer()
             KEY_I:

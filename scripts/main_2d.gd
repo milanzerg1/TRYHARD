@@ -23,6 +23,7 @@ const ATLAS_PATHS := [
     "atlas_00.b64", "atlas_01.b64",
     "atlas_02_00.b64", "atlas_02_01.b64", "atlas_02_02.b64",
     "atlas_02_03.b64", "atlas_02_04.b64", "atlas_02_05.b64",
+    "atlas_02_06.b64", "atlas_02_07.b64",
     "atlas_03_00.b64", "atlas_03_01.b64", "atlas_03_02.b64",
     "atlas_03_03.b64", "atlas_03_04.b64", "atlas_03_05.b64",
     "atlas_03_06.b64", "atlas_03_07.b64", "atlas_03_08.b64",
@@ -78,6 +79,8 @@ func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     if not _load_atlas():
         _show_boot_error("Не удалось загрузить пиксельный атлас. Проверь файлы res://art/*.b64")
+        set_process(false)
+        set_process_unhandled_input(false)
         return
     _build_main_screen()
     _refresh_all()

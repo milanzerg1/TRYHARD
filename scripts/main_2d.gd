@@ -965,6 +965,7 @@ func _close_day() -> void:
         return
     day_closed = true
     var loan_report := _process_loan_maturities()
+    _refresh_all()
     customer_queue.clear()
     if not current_customer.is_empty():
         _finish_customer("Ломбард закрылся. Клиенту предложено вернуться завтра.")
@@ -1040,7 +1041,7 @@ func _update_inventory() -> void:
         if i < inventory.size():
             var record: Dictionary = inventory[i]
             var status := str(record.get("status", "active"))
-            var marker := "К ПРОДАЖЕ" if status == "forfeited" else ("ТАЙНИК" if bool(record.get("stashed", false)) else "ЗАЛОГ")
+            var marker := "К ПРОДАЖЕ" if status == "forfeited" else ("ПРОСРОЧЕНО" if status == "overdue" else ("ТАЙНИК" if bool(record.get("stashed", false)) else "ЗАЛОГ"))
             slot.text = str(record["name"]) + "\n" + marker
             slot.disabled = false
         else:
